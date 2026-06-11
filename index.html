@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Dad! 🎂 | Anand Mohan</title>
+    <meta name="description" content="A special birthday celebration for the amazing Anand Mohan">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Canvas for confetti -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Floating background particles -->
+    <div id="particles-bg"></div>
+
+    <!-- Cursor sparkle trail -->
+    <div id="sparkle-container"></div>
+
+    <!-- ==================== LANDING VIEW ==================== -->
+    <section id="landing" class="view active">
+        <div class="landing-content">
+            <div class="ornament-top">✦ ✦ ✦</div>
+
+            <div class="date-badge" id="date-badge">
+                <span class="badge-star">⋆</span>
+                <span class="badge-text">JUNE 12</span>
+                <span class="badge-star">⋆</span>
+            </div>
+
+            <h1 class="hero-title">
+                <span class="hero-line line-1">Happy Birthday</span>
+                <span class="hero-line line-2">Dad!</span>
+            </h1>
+
+            <p class="hero-name">Anand Mohan</p>
+
+            <div id="birthday-indicator" class="birthday-indicator hidden">
+                <div class="indicator-glow"></div>
+                <span class="indicator-emoji">🎂</span>
+                <span class="indicator-text">It's His Birthday Today!</span>
+                <span class="indicator-emoji">🎂</span>
+            </div>
+
+            <div id="countdown-container" class="countdown-container hidden">
+                <p class="countdown-label">Birthday Countdown</p>
+                <div class="countdown-timer">
+                    <div class="countdown-unit">
+                        <span class="countdown-value" id="cd-days">00</span>
+                        <span class="countdown-name">Days</span>
+                    </div>
+                    <div class="countdown-sep">:</div>
+                    <div class="countdown-unit">
+                        <span class="countdown-value" id="cd-hours">00</span>
+                        <span class="countdown-name">Hours</span>
+                    </div>
+                    <div class="countdown-sep">:</div>
+                    <div class="countdown-unit">
+                        <span class="countdown-value" id="cd-mins">00</span>
+                        <span class="countdown-name">Min</span>
+                    </div>
+                    <div class="countdown-sep">:</div>
+                    <div class="countdown-unit">
+                        <span class="countdown-value" id="cd-secs">00</span>
+                        <span class="countdown-name">Sec</span>
+                    </div>
+                </div>
+            </div>
+
+            <button id="enter-btn" class="cta-btn">
+                <span class="cta-text">Celebrate</span>
+                <span class="cta-arrow">→</span>
+                <div class="cta-shimmer"></div>
+            </button>
+
+            <div class="ornament-bottom">✦ ✦ ✦</div>
+        </div>
+    </section>
+
+    <!-- ==================== DAD'S PAGE VIEW ==================== -->
+    <section id="dad-page" class="view">
+        <nav class="page-nav">
+            <button id="back-btn" class="back-btn">
+                <span class="back-arrow">←</span>
+                <span>Back</span>
+            </button>
+        </nav>
+
+        <div class="dad-content">
+            <!-- Profile Hero -->
+            <div class="profile-hero">
+                <div class="profile-card glass-panel">
+                    <div class="profile-avatar-ring">
+                        <div class="profile-avatar">
+                            <span class="avatar-initials">AM</span>
+                        </div>
+                    </div>
+                    <h2 class="profile-name">Anand Mohan</h2>
+
+                    <div id="open-card-section" class="open-card-section hidden">
+                        <button id="open-card-btn" class="open-card-btn">
+                            <span class="card-btn-icon">💌</span>
+                            <span class="card-btn-text">Open Birthday Card</span>
+                            <div class="card-btn-shimmer"></div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Photo Album -->
+            <div class="album-wrapper">
+                <div class="section-header">
+                    <div class="header-line"></div>
+                    <h2 class="section-title">
+                        <span class="title-icon">📸</span>
+                        Memories
+                        <span class="title-icon">📸</span>
+                    </h2>
+                    <div class="header-line"></div>
+                </div>
+                <p class="album-subtitle">Photos from the Mohan family</p>
+                <div id="photo-gallery" class="photo-gallery">
+                    <!-- Photos injected by JS -->
+                </div>
+                <p class="album-hint" id="album-hint">
+                    Add your photos to the <code>photos/</code> folder and update the config in <code>app.js</code>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== BIRTHDAY CARD MODAL ==================== -->
+    <div id="card-modal" class="card-modal hidden">
+        <div class="modal-backdrop" id="card-backdrop"></div>
+        <div class="card-scene">
+            <div class="card-3d" id="card-3d">
+                <!-- Card Front (the cover) -->
+                <div class="card-cover" id="card-cover">
+                    <div class="cover-content">
+                        <div class="cover-ornament">✦ ✦ ✦</div>
+                        <p class="cover-script">Happy Birthday</p>
+                        <p class="cover-name">Dad!</p>
+                        <div class="cover-ornament">✦ ✦ ✦</div>
+                        <p class="cover-hint">
+                            <span class="hint-hand">👆</span>
+                            Click to open
+                        </p>
+                    </div>
+                    <div class="cover-pattern"></div>
+                </div>
+                <!-- Card Inside -->
+                <div class="card-inside">
+                    <div class="inside-content" id="card-message">
+                        <!-- Message loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+            <button id="close-card-btn" class="close-card-btn hidden">✕ Close Card</button>
+        </div>
+    </div>
+
+    <!-- ==================== LIGHTBOX ==================== -->
+    <div id="lightbox" class="lightbox hidden">
+        <div class="lightbox-overlay" id="lightbox-overlay"></div>
+        <div class="lightbox-wrapper">
+            <img id="lightbox-img" class="lightbox-img" src="" alt="">
+            <p id="lightbox-caption" class="lightbox-caption"></p>
+            <button id="lb-close" class="lb-btn lb-close">✕</button>
+            <button id="lb-prev" class="lb-btn lb-prev">‹</button>
+            <button id="lb-next" class="lb-btn lb-next">›</button>
+            <div class="lb-counter">
+                <span id="lb-current">1</span> / <span id="lb-total">1</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
