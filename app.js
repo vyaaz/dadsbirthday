@@ -7,12 +7,15 @@
    Each entry: { src: 'photos/filename.jpg', caption: 'Description' }
    -------------------------------- */
 const ALBUM_PHOTOS = [
-    { src: 'photos/1.png', caption: 'A cherished memory' },
-    { src: 'photos/2.png', caption: 'Good times together' },
-    { src: 'photos/3.png', caption: 'Celebrating moments' },
-    { src: 'photos/4.png', caption: 'Family memories' },
-    { src: 'photos/5.png', caption: 'Unforgettable times' },
-    { src: 'photos/6.png', caption: 'Dad being Dad' },
+    { src: 'photos/1.png', caption: 'Hoco 2k24' },
+    { src: 'photos/2.png', caption: 'Graduation!!'},
+    { src: 'photos/3.png', caption: 'Throwback' },
+    { src: 'photos/4.png', caption: 'The uncle of monkeys' },
+    { src: 'photos/5.png', caption: '15th Birthday' },
+    { src: 'photos/6.png', caption: '18th bday' },
+    { src: 'photos/7.png', caption: 'Universal' },
+    { src: 'photos/8.png', caption: 'Mega throwback' },
+    { src: 'photos/9.jpeg', caption: 'More monkeys' },
 ];
 
 const BIRTHDAY_MONTH = 6;  // June (1-indexed)

@@ -4,27 +4,27 @@
 
 /* ---------- DESIGN TOKENS ---------- */
 :root {
-    /* Palette */
-    --bg-deep:        #06060f;
-    --bg-primary:     #0b0b1e;
-    --bg-card:        #111130;
-    --gold-400:       #ffd200;
-    --gold-500:       #f7971e;
-    --gold-600:       #e08500;
-    --coral:          #ff6b6b;
-    --rose:           #fd79a8;
-    --purple-400:     #a29bfe;
-    --purple-500:     #6c5ce7;
-    --purple-700:     #3d2d8f;
-    --teal:           #00cec9;
-    --glass-bg:       rgba(255, 255, 255, 0.04);
-    --glass-bg-hover: rgba(255, 255, 255, 0.08);
-    --glass-border:   rgba(255, 255, 255, 0.08);
-    --glass-border-h: rgba(255, 255, 255, 0.15);
+    /* Palette - University of Georgia (UGA) Red, Black, White, Silver, Gold */
+    --bg-deep:        #050507;
+    --bg-primary:     #0b0b0d;
+    --bg-card:        #121215;
+    --gold-400:       #ffffff;                  /* White for high contrast text */
+    --gold-500:       #BA0C2F;                  /* Official UGA Red */
+    --gold-600:       #8a0922;                  /* Darker UGA Red */
+    --coral:          #ff2e54;                  /* Vibrant Red accent */
+    --rose:           #A7A9AC;                  /* UGA Silver/Gray */
+    --purple-400:     #f3f4f6;                  /* Soft Gray/White */
+    --purple-500:     #BA0C2F;                  /* UGA Red */
+    --purple-700:     #1c1c21;                  /* Dark Charcoal Gray */
+    --teal:           #D3A13B;                  /* UGA Arch Gold */
+    --glass-bg:       rgba(255, 255, 255, 0.03);
+    --glass-bg-hover: rgba(255, 255, 255, 0.07);
+    --glass-border:   rgba(255, 255, 255, 0.06);
+    --glass-border-h: rgba(255, 255, 255, 0.12);
     --text-100:       #ffffff;
-    --text-200:       rgba(255, 255, 255, 0.85);
-    --text-300:       rgba(255, 255, 255, 0.6);
-    --text-400:       rgba(255, 255, 255, 0.35);
+    --text-200:       rgba(255, 255, 255, 0.9);
+    --text-300:       rgba(255, 255, 255, 0.65);
+    --text-400:       rgba(255, 255, 255, 0.4);
 
     /* Typography */
     --ff-display: 'Playfair Display', Georgia, serif;
@@ -39,10 +39,10 @@
     --r-full: 9999px;
 
     /* Shadows */
-    --sh-glow-gold:   0 0 40px rgba(247, 151, 30, 0.25), 0 0 80px rgba(247, 151, 30, 0.1);
-    --sh-glow-purple: 0 0 40px rgba(108, 92, 231, 0.3);
-    --sh-card:        0 8px 40px rgba(0, 0, 0, 0.5);
-    --sh-elevated:    0 24px 80px rgba(0, 0, 0, 0.6);
+    --sh-glow-gold:   0 0 40px rgba(186, 12, 47, 0.35), 0 0 80px rgba(186, 12, 47, 0.15);
+    --sh-glow-purple: 0 0 40px rgba(0, 0, 0, 0.6);
+    --sh-card:        0 8px 40px rgba(0, 0, 0, 0.75);
+    --sh-elevated:    0 24px 80px rgba(0, 0, 0, 0.85);
 
     /* Easings */
     --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
@@ -548,20 +548,18 @@ body::before {
     width: 100%;
     height: 100%;
     border-radius: 50%;
-    background: linear-gradient(135deg, var(--bg-card), var(--purple-700));
+    background: var(--bg-card);
     display: flex;
     align-items: center;
     justify-content: center;
+    overflow: hidden;
 }
 
-.avatar-initials {
-    font-family: var(--ff-display);
-    font-size: 2.5rem;
-    font-weight: 700;
-    background: linear-gradient(135deg, var(--gold-400), var(--coral));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+.profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
 }
 
 .profile-name {
